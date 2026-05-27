@@ -2,43 +2,11 @@
 
 package parser
 
-import "strconv"
-
 func _() {
+	_ = "STUB: not implemented"
 	// An "invalid array index" compiler error signifies that the constant values have changed.
 	// Re-run the stringer command to generate them again.
-	var x [1]struct{}
-	_ = x[TokenIdentifier-1]
-	_ = x[TokenQuotedIdentifier-2]
-	_ = x[TokenNumber-3]
-	_ = x[TokenString-4]
-	_ = x[TokenAnd-5]
-	_ = x[TokenOr-6]
-	_ = x[TokenPipe-7]
-	_ = x[TokenDot-8]
-	_ = x[TokenComma-9]
-	_ = x[TokenPlus-10]
-	_ = x[TokenMinus-11]
-	_ = x[TokenStar-12]
-	_ = x[TokenSlash-13]
-	_ = x[TokenMod-14]
-	_ = x[TokenAssign-15]
-	_ = x[TokenEq-16]
-	_ = x[TokenNE-17]
-	_ = x[TokenLT-18]
-	_ = x[TokenLE-19]
-	_ = x[TokenGT-20]
-	_ = x[TokenGE-21]
-	_ = x[TokenCaseInsensitiveEq-22]
-	_ = x[TokenCaseInsensitiveNE-23]
-	_ = x[TokenLParen-24]
-	_ = x[TokenRParen-25]
-	_ = x[TokenLBracket-26]
-	_ = x[TokenRBracket-27]
-	_ = x[TokenIn-28]
-	_ = x[TokenBy-29]
-	_ = x[TokenSemi-30]
-	_ = x[TokenError - -1]
+	return
 }
 
 const (
@@ -50,14 +18,4 @@ var (
 	_TokenKind_index_1 = [...]uint16{0, 15, 36, 47, 58, 66, 73, 82, 90, 100, 109, 119, 128, 138, 146, 157, 164, 171, 178, 185, 192, 199, 221, 243, 254, 265, 278, 291, 298, 305, 314}
 )
 
-func (i TokenKind) String() string {
-	switch {
-	case i == -1:
-		return _TokenKind_name_0
-	case 1 <= i && i <= 30:
-		i -= 1
-		return _TokenKind_name_1[_TokenKind_index_1[i]:_TokenKind_index_1[i+1]]
-	default:
-		return "TokenKind(" + strconv.FormatInt(int64(i), 10) + ")"
-	}
-}
+func (i TokenKind) String() string { _ = "STUB: not implemented"; return "" }

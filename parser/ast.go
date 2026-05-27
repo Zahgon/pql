@@ -3,33 +3,14 @@
 
 package parser
 
-import (
-	"fmt"
-	"strconv"
-	"strings"
-)
-
 // Node is the interface implemented by all AST node types.
 type Node interface {
 	Span() Span
 }
 
-func nodeSpan(n Node) Span {
-	if n == nil {
-		return nullSpan()
-	}
-	return n.Span()
-}
+func nodeSpan(n Node) Span { _ = "STUB: not implemented"; return *new(Span) }
 
-func nodeSliceSpan[T Node](nodes []T) Span {
-	spans := make([]Span, 0, len(nodes))
-	for _, n := range nodes {
-		if span := nodeSpan(n); span.IsValid() {
-			spans = append(spans, span)
-		}
-	}
-	return unionSpans(spans...)
-}
+func nodeSliceSpan[T Node](nodes []T) Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // An Ident node represents an identifier.
 //
@@ -43,34 +24,19 @@ type Ident struct {
 	Quoted bool
 }
 
-func (id *Ident) Span() Span {
-	if id == nil {
-		return nullSpan()
-	}
-	return id.NameSpan
-}
+func (id *Ident) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // AsQualified converts the identifier to a [QualifiedIdent] with a single part.
-func (id *Ident) AsQualified() *QualifiedIdent {
-	if id == nil {
-		return nil
-	}
-	return &QualifiedIdent{Parts: []*Ident{id}}
-}
+func (id *Ident) AsQualified() *QualifiedIdent { _ = "STUB: not implemented"; return nil }
 
 // A QualifiedIdent is one or more dot-separated identifiers.
 type QualifiedIdent struct {
 	Parts []*Ident
 }
 
-func (id *QualifiedIdent) Span() Span {
-	if id == nil {
-		return nullSpan()
-	}
-	return nodeSliceSpan(id.Parts)
-}
+func (id *QualifiedIdent) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
-func (id *QualifiedIdent) expression() {}
+func (id *QualifiedIdent) expression() { _ = "STUB: not implemented"; return }
 
 type Statement interface {
 	Node
@@ -84,14 +50,9 @@ type TabularExpr struct {
 	Operators []TabularOperator
 }
 
-func (x *TabularExpr) statement() {}
+func (x *TabularExpr) statement() { _ = "STUB: not implemented"; return }
 
-func (x *TabularExpr) Span() Span {
-	if x == nil {
-		return nullSpan()
-	}
-	return unionSpans(x.Source.Span(), nodeSliceSpan(x.Operators))
-}
+func (x *TabularExpr) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // TabularDataSource is the interface implemented by all AST node types
 // that can be used as the data source of a [TabularExpr].
@@ -107,14 +68,9 @@ type TableRef struct {
 	Table *Ident
 }
 
-func (ref *TableRef) tabularDataSource() {}
+func (ref *TableRef) tabularDataSource() { _ = "STUB: not implemented"; return }
 
-func (ref *TableRef) Span() Span {
-	if ref == nil {
-		return nullSpan()
-	}
-	return ref.Table.Span()
-}
+func (ref *TableRef) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // TabularOperator is the interface implemented by all AST node types
 // that can be used as operators in a [TabularExpr].
@@ -130,14 +86,9 @@ type CountOperator struct {
 	Keyword Span
 }
 
-func (op *CountOperator) tabularOperator() {}
+func (op *CountOperator) tabularOperator() { _ = "STUB: not implemented"; return }
 
-func (op *CountOperator) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(op.Pipe, op.Keyword)
-}
+func (op *CountOperator) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // WhereOperator represents a `| where` operator in a [TabularExpr].
 // It implements [TabularOperator].
@@ -147,14 +98,9 @@ type WhereOperator struct {
 	Predicate Expr
 }
 
-func (op *WhereOperator) tabularOperator() {}
+func (op *WhereOperator) tabularOperator() { _ = "STUB: not implemented"; return }
 
-func (op *WhereOperator) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(op.Pipe, op.Keyword, nodeSpan(op.Predicate))
-}
+func (op *WhereOperator) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // SortOperator represents a `| sort by` operator in a [TabularExpr].
 // It implements [TabularOperator].
@@ -164,14 +110,9 @@ type SortOperator struct {
 	Terms   []*SortTerm
 }
 
-func (op *SortOperator) tabularOperator() {}
+func (op *SortOperator) tabularOperator() { _ = "STUB: not implemented"; return }
 
-func (op *SortOperator) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(op.Pipe, op.Keyword, nodeSliceSpan(op.Terms))
-}
+func (op *SortOperator) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // SortTerm is a single sort constraint in the [SortOperator].
 type SortTerm struct {
@@ -182,12 +123,7 @@ type SortTerm struct {
 	NullsSpan   Span
 }
 
-func (term *SortTerm) Span() Span {
-	if term == nil {
-		return nullSpan()
-	}
-	return unionSpans(nodeSpan(term.X), term.AscDescSpan, term.NullsSpan)
-}
+func (term *SortTerm) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // TakeOperator represents a `| take` operator in a [TabularExpr].
 // It implements [TabularOperator].
@@ -197,14 +133,9 @@ type TakeOperator struct {
 	RowCount Expr
 }
 
-func (op *TakeOperator) tabularOperator() {}
+func (op *TakeOperator) tabularOperator() { _ = "STUB: not implemented"; return }
 
-func (op *TakeOperator) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(op.Pipe, op.Keyword, nodeSpan(op.RowCount))
-}
+func (op *TakeOperator) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // TopOperator represents a `| top` operator in a [TabularExpr].
 // It implements [TabularOperator].
@@ -216,14 +147,9 @@ type TopOperator struct {
 	Col      *SortTerm
 }
 
-func (op *TopOperator) tabularOperator() {}
+func (op *TopOperator) tabularOperator() { _ = "STUB: not implemented"; return }
 
-func (op *TopOperator) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(op.Pipe, op.Keyword, nodeSpan(op.RowCount), op.By, nodeSpan(op.Col))
-}
+func (op *TopOperator) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // ProjectOperator represents a `| project` operator in a [TabularExpr].
 // It implements [TabularOperator].
@@ -233,14 +159,9 @@ type ProjectOperator struct {
 	Cols    []*ProjectColumn
 }
 
-func (op *ProjectOperator) tabularOperator() {}
+func (op *ProjectOperator) tabularOperator() { _ = "STUB: not implemented"; return }
 
-func (op *ProjectOperator) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(op.Pipe, op.Keyword, nodeSliceSpan(op.Cols))
-}
+func (op *ProjectOperator) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // A ProjectColumn is a single column term in a [ProjectOperator].
 // It consists of a column name,
@@ -252,12 +173,7 @@ type ProjectColumn struct {
 	X      Expr
 }
 
-func (op *ProjectColumn) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(op.Name.Span(), op.Assign, nodeSpan(op.X))
-}
+func (op *ProjectColumn) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // ExtendOperator represents a `| extend` operator in a [TabularExpr].
 // It implements [TabularOperator].
@@ -267,14 +183,9 @@ type ExtendOperator struct {
 	Cols    []*ExtendColumn
 }
 
-func (op *ExtendOperator) tabularOperator() {}
+func (op *ExtendOperator) tabularOperator() { _ = "STUB: not implemented"; return }
 
-func (op *ExtendOperator) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(op.Pipe, op.Keyword, nodeSliceSpan(op.Cols))
-}
+func (op *ExtendOperator) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // A ExtendColumn is a single column term in a [ExtendOperator].
 // It consists of an expression, optionally preceded by a column name.
@@ -285,12 +196,7 @@ type ExtendColumn struct {
 	X      Expr
 }
 
-func (op *ExtendColumn) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(op.Name.Span(), op.Assign, nodeSpan(op.X))
-}
+func (op *ExtendColumn) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // SummarizeOperator represents a `| summarize` operator in a [TabularExpr].
 // It implements [TabularOperator].
@@ -302,20 +208,9 @@ type SummarizeOperator struct {
 	GroupBy []*SummarizeColumn
 }
 
-func (op *SummarizeOperator) tabularOperator() {}
+func (op *SummarizeOperator) tabularOperator() { _ = "STUB: not implemented"; return }
 
-func (op *SummarizeOperator) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(
-		op.Pipe,
-		op.Keyword,
-		nodeSliceSpan(op.Cols),
-		op.By,
-		nodeSliceSpan(op.GroupBy),
-	)
-}
+func (op *SummarizeOperator) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // A SummarizeColumn is a single column term in a [SummarizeOperator].
 // It consists of an expression, optionally preceded by a column name.
@@ -326,12 +221,7 @@ type SummarizeColumn struct {
 	X      Expr
 }
 
-func (op *SummarizeColumn) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(op.Name.Span(), op.Assign, nodeSpan(op.X))
-}
+func (op *SummarizeColumn) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // JoinOperator represents a `| join` operator in a [TabularExpr].
 // It implements [TabularOperator].
@@ -356,22 +246,9 @@ type JoinOperator struct {
 	Conditions []Expr
 }
 
-func (op *JoinOperator) tabularOperator() {}
+func (op *JoinOperator) tabularOperator() { _ = "STUB: not implemented"; return }
 
-func (op *JoinOperator) Span() Span {
-	return unionSpans(
-		op.Pipe,
-		op.Keyword,
-		op.Kind,
-		op.KindAssign,
-		op.Flavor.Span(),
-		op.Lparen,
-		op.Right.Span(),
-		op.Rparen,
-		op.On,
-		nodeSliceSpan(op.Conditions),
-	)
-}
+func (op *JoinOperator) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // AsOperator represents a `| as` operator in a [TabularExpr].
 // It implements [TabularOperator].
@@ -381,11 +258,9 @@ type AsOperator struct {
 	Name    *Ident
 }
 
-func (op *AsOperator) tabularOperator() {}
+func (op *AsOperator) tabularOperator() { _ = "STUB: not implemented"; return }
 
-func (op *AsOperator) Span() Span {
-	return unionSpans(op.Pipe, op.Keyword, op.Name.Span())
-}
+func (op *AsOperator) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // Expr is the interface implemented by all expression AST node types.
 type Expr interface {
@@ -401,32 +276,30 @@ type BinaryExpr struct {
 	Y      Expr
 }
 
-func (expr *BinaryExpr) Span() Span {
-	if expr == nil {
-		return nullSpan()
-	}
-	return unionSpans(nodeSpan(expr.X), expr.OpSpan, nodeSpan(expr.Y))
+func (expr *BinaryExpr) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
+
+func (expr *BinaryExpr) expression() {
+	_ = "STUB: not implemented"
+
+	// A UnaryExpr represents a unary expression.
+	return
 }
 
-func (expr *BinaryExpr) expression() {}
-
-// A UnaryExpr represents a unary expression.
 type UnaryExpr struct {
 	OpSpan Span
 	Op     TokenKind
 	X      Expr
 }
 
-func (expr *UnaryExpr) Span() Span {
-	if expr == nil {
-		return nullSpan()
-	}
-	return unionSpans(expr.OpSpan, nodeSpan(expr.X))
+func (expr *UnaryExpr) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
+
+func (expr *UnaryExpr) expression() {
+	_ = "STUB: not implemented"
+
+	// An InExpr represents an "in" operator expression.
+	return
 }
 
-func (expr *UnaryExpr) expression() {}
-
-// An InExpr represents an "in" operator expression.
 type InExpr struct {
 	X      Expr
 	In     Span
@@ -435,93 +308,59 @@ type InExpr struct {
 	Rparen Span
 }
 
-func (expr *InExpr) Span() Span {
-	if expr == nil {
-		return nullSpan()
-	}
-	return unionSpans(
-		nodeSpan(expr.X),
-		expr.In,
-		expr.Lparen,
-		nodeSliceSpan(expr.Vals),
-		expr.Rparen,
-	)
+func (expr *InExpr) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
+
+func (expr *InExpr) expression() {
+	_ = "STUB: not implemented"
+
+	// A ParenExpr represents a parenthized expression.
+	return
 }
 
-func (expr *InExpr) expression() {}
-
-// A ParenExpr represents a parenthized expression.
 type ParenExpr struct {
 	Lparen Span
 	X      Expr
 	Rparen Span
 }
 
-func (expr *ParenExpr) Span() Span {
-	if expr == nil {
-		return nullSpan()
-	}
-	return unionSpans(expr.Lparen, nodeSpan(expr.X), expr.Rparen)
+func (expr *ParenExpr) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
+
+func (expr *ParenExpr) expression() {
+	_ = "STUB: not implemented"
+
+	// A BasicLit node represents a numeric or string literal.
+	return
 }
 
-func (expr *ParenExpr) expression() {}
-
-// A BasicLit node represents a numeric or string literal.
 type BasicLit struct {
 	ValueSpan Span
 	Kind      TokenKind // [TokenNumber] or [TokenString]
 	Value     string
 }
 
-func (lit *BasicLit) Span() Span {
-	if lit == nil {
-		return nullSpan()
-	}
-	return lit.ValueSpan
-}
+func (lit *BasicLit) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // IsFloat reports whether the literal is a floating point literal.
-func (lit *BasicLit) IsFloat() bool {
-	return lit.Kind == TokenNumber && strings.ContainsAny(lit.Value, ".eE")
-}
+func (lit *BasicLit) IsFloat() bool { _ = "STUB: not implemented"; return false }
 
 // IsInteger reports whether the literal is a integer literal.
-func (lit *BasicLit) IsInteger() bool {
-	return lit.Kind == TokenNumber && !lit.IsFloat()
-}
+func (lit *BasicLit) IsInteger() bool { _ = "STUB: not implemented"; return false }
 
 // Uint64 returns the numeric value of the literal as an unsigned integer.
 // It returns 0 if the literal's kind is not [TokenNumber].
-func (lit *BasicLit) Uint64() uint64 {
-	if lit.Kind != TokenNumber {
-		return 0
-	}
-	if lit.IsFloat() {
-		return uint64(lit.Float64())
-	}
-	x, err := strconv.ParseUint(lit.Value, 10, 64)
-	if err != nil {
-		return 0
-	}
-	return x
-}
+func (lit *BasicLit) Uint64() uint64 { _ = "STUB: not implemented"; return 0 }
 
 // Float64 returns the numeric value of the literal as an unsigned integer.
 // It returns 0 if the literal's kind is not [TokenNumber].
-func (lit *BasicLit) Float64() float64 {
-	if lit.Kind != TokenNumber {
-		return 0
-	}
-	x, err := strconv.ParseFloat(lit.Value, 64)
-	if err != nil {
-		return 0
-	}
-	return x
+func (lit *BasicLit) Float64() float64 { _ = "STUB: not implemented"; return 0 }
+
+func (lit *BasicLit) expression() {
+	_ = "STUB: not implemented"
+
+	// A CallExpr node represents an unquoted identifier followed by an argument list.
+	return
 }
 
-func (lit *BasicLit) expression() {}
-
-// A CallExpr node represents an unquoted identifier followed by an argument list.
 type CallExpr struct {
 	Func   *Ident
 	Lparen Span
@@ -529,16 +368,15 @@ type CallExpr struct {
 	Rparen Span
 }
 
-func (call *CallExpr) Span() Span {
-	if call == nil {
-		return nullSpan()
-	}
-	return unionSpans(call.Func.Span(), call.Lparen, nodeSliceSpan(call.Args), call.Rparen)
+func (call *CallExpr) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
+
+func (call *CallExpr) expression() {
+	_ = "STUB: not implemented"
+
+	// An IndexExpr node represents an array or map index.
+	return
 }
 
-func (call *CallExpr) expression() {}
-
-// An IndexExpr node represents an array or map index.
 type IndexExpr struct {
 	X      Expr
 	Lbrack Span
@@ -546,18 +384,17 @@ type IndexExpr struct {
 	Rbrack Span
 }
 
-func (idx *IndexExpr) Span() Span {
-	if idx == nil {
-		return nullSpan()
-	}
-	return unionSpans(nodeSpan(idx.X), idx.Lbrack, nodeSpan(idx.Index), idx.Rbrack)
+func (idx *IndexExpr) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
+
+func (idx *IndexExpr) expression() {
+	_ = "STUB: not implemented"
+
+	// A LetStatement node represents a let statement,
+	// assigning an expression to a name.
+	// It implements [Statement].
+	return
 }
 
-func (idx *IndexExpr) expression() {}
-
-// A LetStatement node represents a let statement,
-// assigning an expression to a name.
-// It implements [Statement].
 type LetStatement struct {
 	Keyword Span
 	Name    *Ident
@@ -565,18 +402,9 @@ type LetStatement struct {
 	X       Expr
 }
 
-func (stmt *LetStatement) statement() {}
+func (stmt *LetStatement) statement() { _ = "STUB: not implemented"; return }
 
-func (stmt *LetStatement) Span() Span {
-	if stmt == nil {
-		return nullSpan()
-	}
-	xSpan := nullSpan()
-	if stmt.X != nil {
-		xSpan = stmt.X.Span()
-	}
-	return unionSpans(stmt.Keyword, stmt.Name.Span(), stmt.Assign, xSpan)
-}
+func (stmt *LetStatement) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // RenderOperator represents a `| render` operator in a [TabularExpr].
 // It implements [TabularOperator].
@@ -600,185 +428,19 @@ type RenderProperty struct {
 	Value  Expr
 }
 
-func (op *RenderProperty) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(op.Name.Span(), op.Assign, nodeSpan(op.Value))
-}
+func (op *RenderProperty) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
-func (op *RenderOperator) tabularOperator() {}
+func (op *RenderOperator) tabularOperator() { _ = "STUB: not implemented"; return }
 
-func (op *RenderOperator) Span() Span {
-	if op == nil {
-		return nullSpan()
-	}
-	return unionSpans(
-		op.Pipe,
-		op.Keyword,
-		op.ChartType.Span(),
-		op.With,
-		op.Lparen,
-		nodeSliceSpan(op.Props),
-		op.Rparen,
-	)
-}
+func (op *RenderOperator) Span() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // Walk traverses an AST in depth-first order.
 // If the visit function returns true for a node,
 // the visit function will be called for its children.
-func Walk(n Node, visit func(n Node) bool) {
-	stack := []Node{n}
-	for len(stack) > 0 {
-		curr := stack[len(stack)-1]
-		stack = stack[:len(stack)-1]
-		switch n := curr.(type) {
-		case *Ident:
-			visit(n)
-		case *QualifiedIdent:
-			if visit(n) {
-				for i := len(n.Parts) - 1; i >= 0; i-- {
-					stack = append(stack, n.Parts[i])
-				}
-			}
-		case *TabularExpr:
-			if visit(n) {
-				for i := len(n.Operators) - 1; i >= 0; i-- {
-					stack = append(stack, n.Operators[i])
-				}
-				stack = append(stack, n.Source)
-			}
-		case *TableRef:
-			if visit(n) {
-				stack = append(stack, n.Table)
-			}
-		case *CountOperator:
-			visit(n)
-		case *WhereOperator:
-			if visit(n) {
-				stack = append(stack, n.Predicate)
-			}
-		case *SortOperator:
-			if visit(n) {
-				for i := len(n.Terms) - 1; i >= 0; i-- {
-					stack = append(stack, n.Terms[i])
-				}
-			}
-		case *SortTerm:
-			if visit(n) {
-				stack = append(stack, n.X)
-			}
-		case *TakeOperator:
-			if visit(n) {
-				stack = append(stack, n.RowCount)
-			}
-		case *TopOperator:
-			if visit(n) {
-				stack = append(stack, n.Col)
-				stack = append(stack, n.RowCount)
-			}
-		case *ProjectOperator:
-			if visit(n) {
-				for i := len(n.Cols) - 1; i >= 0; i-- {
-					stack = append(stack, n.Cols[i])
-				}
-			}
-		case *ProjectColumn:
-			if visit(n) {
-				if n.X != nil {
-					stack = append(stack, n.X)
-				}
-				stack = append(stack, n.Name)
-			}
-		case *ExtendOperator:
-			if visit(n) {
-				for i := len(n.Cols) - 1; i >= 0; i-- {
-					stack = append(stack, n.Cols[i])
-				}
-			}
-		case *ExtendColumn:
-			if visit(n) {
-				if n.X != nil {
-					stack = append(stack, n.X)
-				}
-				stack = append(stack, n.Name)
-			}
-		case *SummarizeOperator:
-			if visit(n) {
-				for i := len(n.GroupBy) - 1; i >= 0; i-- {
-					stack = append(stack, n.GroupBy[i])
-				}
-				for i := len(n.Cols) - 1; i >= 0; i-- {
-					stack = append(stack, n.Cols[i])
-				}
-			}
-		case *SummarizeColumn:
-			if visit(n) {
-				stack = append(stack, n.X)
-				if n.Name != nil {
-					stack = append(stack, n.Name)
-				}
-			}
-		case *JoinOperator:
-			if visit(n) {
-				// Skipping Flavor because it's more of a keyword on the operator than anything else.
-				for i := len(n.Conditions) - 1; i >= 0; i-- {
-					stack = append(stack, n.Conditions[i])
-				}
-				stack = append(stack, n.Right)
-			}
-		case *AsOperator:
-			if visit(n) {
-				stack = append(stack, n.Name)
-			}
-		case *BinaryExpr:
-			if visit(n) {
-				stack = append(stack, n.Y)
-				stack = append(stack, n.X)
-			}
-		case *UnaryExpr:
-			if visit(n) {
-				stack = append(stack, n.X)
-			}
-		case *InExpr:
-			if visit(n) {
-				for i := len(n.Vals) - 1; i >= 0; i-- {
-					stack = append(stack, n.Vals[i])
-				}
-				stack = append(stack, n.X)
-			}
-		case *BasicLit:
-			visit(n)
-		case *CallExpr:
-			if visit(n) {
-				// Skipping Func because it's flat.
-				for i := len(n.Args) - 1; i >= 0; i-- {
-					stack = append(stack, n.Args[i])
-				}
-			}
-		case *IndexExpr:
-			if visit(n) {
-				stack = append(stack, n.Index)
-				stack = append(stack, n.X)
-			}
-		case *LetStatement:
-			if visit(n) {
-				stack = append(stack, n.X)
-				stack = append(stack, n.Name)
-			}
-		// Add to Walk function's switch statement:
-		case *RenderOperator:
-			if visit(n) {
-				stack = append(stack, n.ChartType)
-				for i := len(n.Props) - 1; i >= 0; i-- {
-					if n.Props[i].Value != nil {
-						stack = append(stack, n.Props[i].Value)
-					}
-					stack = append(stack, n.Props[i].Name)
-				}
-			}
-		default:
-			panic(fmt.Errorf("unknown Node type %T", n))
-		}
-	}
-}
+func Walk(n Node, visit func(n Node) bool) { _ = "STUB: not implemented"; return }
+
+// Skipping Flavor because it's more of a keyword on the operator than anything else.
+
+// Skipping Func because it's flat.
+
+// Add to Walk function's switch statement:

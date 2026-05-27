@@ -5,14 +5,6 @@
 
 package parser
 
-import (
-	"fmt"
-	"strconv"
-	"strings"
-	"unicode"
-	"unicode/utf8"
-)
-
 // TokenKind is an enumeration of types of [Token]
 // that can be returned by [Scan].
 type TokenKind int
@@ -136,11 +128,8 @@ type Token struct {
 }
 
 func errorToken(span Span, format string, args ...any) Token {
-	return Token{
-		Kind:  TokenError,
-		Span:  span,
-		Value: fmt.Sprintf(format, args...),
-	}
+	_ = "STUB: not implemented"
+	return *new(Token)
 }
 
 type scanner struct {
@@ -151,204 +140,19 @@ type scanner struct {
 
 // Scan turns a Pipeline Query Language statement into a sequence of [Token] values.
 // Errors will be indicated with the [TokenError] kind.
-func Scan(query string) []Token {
-	s := scanner{s: query}
-	var tokens []Token
-	for {
-		start := s.pos
-		c, ok := s.next()
-		if !ok {
-			break
-		}
-		switch {
-		case unicode.IsSpace(c):
-			// Skip insignificant whitespace.
-		case isAlpha(c) || c == '_' || c == '$':
-			s.prev()
-			tokens = append(tokens, s.ident())
-		case isDigit(c) || c == '.':
-			s.prev()
-			tokens = append(tokens, s.numberOrDot())
-		case c == ',':
-			tokens = append(tokens, Token{
-				Kind: TokenComma,
-				Span: newSpan(start, s.pos),
-			})
-		case c == '"' || c == '\'':
-			s.prev()
-			tokens = append(tokens, s.string())
-		case c == '`':
-			s.prev()
-			tokens = append(tokens, s.quotedIdent())
-		case c == '|':
-			tokens = append(tokens, Token{
-				Kind: TokenPipe,
-				Span: newSpan(start, s.pos),
-			})
-		case c == '(':
-			tokens = append(tokens, Token{
-				Kind: TokenLParen,
-				Span: newSpan(start, s.pos),
-			})
-		case c == ')':
-			tokens = append(tokens, Token{
-				Kind: TokenRParen,
-				Span: newSpan(start, s.pos),
-			})
-		case c == '[':
-			tokens = append(tokens, Token{
-				Kind: TokenLBracket,
-				Span: newSpan(start, s.pos),
-			})
-		case c == ']':
-			tokens = append(tokens, Token{
-				Kind: TokenRBracket,
-				Span: newSpan(start, s.pos),
-			})
-		case c == '=':
-			c, ok := s.next()
-			switch {
-			case ok && c == '=':
-				tokens = append(tokens, Token{
-					Kind: TokenEq,
-					Span: newSpan(start, s.pos),
-				})
-			case ok && c == '~':
-				tokens = append(tokens, Token{
-					Kind: TokenCaseInsensitiveEq,
-					Span: newSpan(start, s.pos),
-				})
-			default:
-				if ok {
-					s.prev()
-				}
-				tokens = append(tokens, Token{
-					Kind: TokenAssign,
-					Span: newSpan(start, s.pos),
-				})
-			}
-		case c == '!':
-			c, ok := s.next()
-			switch {
-			case ok && c == '=':
-				tokens = append(tokens, Token{
-					Kind: TokenNE,
-					Span: newSpan(start, s.pos),
-				})
-			case ok && c == '~':
-				tokens = append(tokens, Token{
-					Kind: TokenCaseInsensitiveNE,
-					Span: newSpan(start, s.pos),
-				})
-			default:
-				// TODO(maybe): Turn this into logical inversion?
-				// KQL seems to use the not() function.
-				tokens = append(tokens,
-					errorToken(newSpan(start, s.pos), "unrecognized token '!'"),
-				)
-			}
-		case c == '+':
-			tokens = append(tokens, Token{
-				Kind: TokenPlus,
-				Span: newSpan(start, s.pos),
-			})
-		case c == '-':
-			tokens = append(tokens, Token{
-				Kind: TokenMinus,
-				Span: newSpan(start, s.pos),
-			})
-		case c == '*':
-			tokens = append(tokens, Token{
-				Kind: TokenStar,
-				Span: newSpan(start, s.pos),
-			})
-		case c == '/':
-			// Check for double-slash comment.
-			c, ok = s.next()
-			if !ok {
-				tokens = append(tokens, Token{
-					Kind: TokenSlash,
-					Span: newSpan(start, s.pos),
-				})
-				continue
-			}
-			if c == '/' {
-				// It's a comment, consume to end of line.
-				for {
-					c, ok = s.next()
-					if !ok || c == '\n' {
-						break
-					}
-				}
-				continue
-			}
-			s.prev()
-			tokens = append(tokens, Token{
-				Kind: TokenSlash,
-				Span: newSpan(start, s.pos),
-			})
-		case c == '%':
-			tokens = append(tokens, Token{
-				Kind: TokenMod,
-				Span: newSpan(start, s.pos),
-			})
-		case c == '<':
-			if c, ok := s.next(); ok && c == '=' {
-				tokens = append(tokens, Token{
-					Kind: TokenLE,
-					Span: newSpan(start, s.pos),
-				})
-			} else {
-				if ok {
-					s.prev()
-				}
-				tokens = append(tokens, Token{
-					Kind: TokenLT,
-					Span: newSpan(start, s.pos),
-				})
-			}
-		case c == '>':
-			if c, ok := s.next(); ok && c == '=' {
-				tokens = append(tokens, Token{
-					Kind: TokenGE,
-					Span: newSpan(start, s.pos),
-				})
-			} else {
-				if ok {
-					s.prev()
-				}
-				tokens = append(tokens, Token{
-					Kind: TokenGT,
-					Span: newSpan(start, s.pos),
-				})
-			}
-		case c == ';':
-			tokens = append(tokens, Token{
-				Kind: TokenSemi,
-				Span: newSpan(start, s.pos),
-			})
-		default:
-			span := newSpan(start, s.pos)
-			tokens = append(tokens, errorToken(span, "unrecognized character %q", spanString(query, span)))
-		}
-	}
-	return tokens
-}
+func Scan(query string) []Token { _ = "STUB: not implemented"; return nil }
+
+// Skip insignificant whitespace.
+
+// TODO(maybe): Turn this into logical inversion?
+// KQL seems to use the not() function.
+
+// Check for double-slash comment.
+
+// It's a comment, consume to end of line.
 
 // SplitStatements splits the given string by semicolons.
-func SplitStatements(source string) []string {
-	tokens := Scan(source)
-	var parts []string
-	start := 0
-	for _, tok := range tokens {
-		if tok.Kind == TokenSemi {
-			parts = append(parts, source[start:tok.Span.Start])
-			start = tok.Span.End
-		}
-	}
-	parts = append(parts, source[start:])
-	return parts
-}
+func SplitStatements(source string) []string { _ = "STUB: not implemented"; return nil }
 
 var keywords = map[string]TokenKind{
 	"and": TokenAnd,
@@ -358,322 +162,45 @@ var keywords = map[string]TokenKind{
 }
 
 func (s *scanner) ident() Token {
-	start := s.pos
-	s.next() // assume that the caller validated first character
-	for {
-		c, ok := s.next()
-		if !ok {
-			break
-		}
-		if !(isAlpha(c) || isDigit(c) || c == '_') {
-			s.prev()
-			break
-		}
-	}
-	tok := Token{
-		Kind: TokenIdentifier,
-		Span: newSpan(start, s.pos),
-	}
-	tok.Value = spanString(s.s, tok.Span)
-	if kind, ok := keywords[tok.Value]; ok {
-		tok.Kind = kind
-		tok.Value = ""
-	}
-	return tok
+	_ = "STUB: not implemented"
+	return *
+
+	// assume that the caller validated first character
+	new(Token)
 }
 
-func (s *scanner) quotedIdent() Token {
-	start := s.pos
-	if c, ok := s.next(); !ok || c != '`' {
-		return errorToken(newSpan(start, s.pos), "parse quoted identifier: expected '`', found %q", c)
-	}
+func (s *scanner) quotedIdent() Token { _ = "STUB: not implemented"; return *new(Token) }
 
-	for {
-		c, ok := s.next()
-		if !ok {
-			return errorToken(newSpan(start, s.pos), "parse quoted identifier: unexpected EOF")
-		}
-		switch c {
-		case '`':
-			// Check if double backtick.
-			c, ok = s.next()
-			if !ok || c != '`' {
-				if ok {
-					s.prev()
-				}
-				return Token{
-					Kind:  TokenQuotedIdentifier,
-					Span:  newSpan(start, s.pos),
-					Value: strings.ReplaceAll(s.s[start+len("`"):s.pos-len("`")], "``", "`"),
-				}
-			}
-		case '\n':
-			s.prev()
-			return errorToken(newSpan(start, s.pos), "parse quoted identifier: unexpected end of line")
-		}
-	}
-}
+// Check if double backtick.
 
-func (s *scanner) numberOrDot() Token {
-	start := s.pos
-	c, ok := s.next()
-	if !ok {
-		return errorToken(indexSpan(start), "parse numeric literal: unexpected EOF")
-	}
+func (s *scanner) numberOrDot() Token { _ = "STUB: not implemented"; return *new(Token) }
 
-	// First character.
-	hasDecimalPoint := false
-	switch {
-	case c == '0':
-		c, ok := s.next()
-		if !ok {
-			return Token{
-				Kind:  TokenNumber,
-				Span:  newSpan(start, s.pos),
-				Value: "0",
-			}
-		}
-		switch {
-		case c == '.':
-			hasDecimalPoint = true
-		case c == 'e' || c == 'E':
-			s.prev()
-			s.numberExponent()
-			span := newSpan(start, s.pos)
-			return Token{
-				Kind:  TokenNumber,
-				Span:  span,
-				Value: normalizeNumberValue(spanString(s.s, span)),
-			}
-		case c == 'x' || c == 'X':
-			// Hexadecimal constant.
-			hexDigitStart := s.pos
-			c, ok := s.next()
-			if !ok || !isHexDigit(c) {
-				s.setPos(start + 2)
-				return Token{
-					Kind:  TokenError,
-					Span:  newSpan(start, s.pos),
-					Value: "invalid hex literal",
-				}
-			}
+// First character.
 
-			for {
-				c, ok := s.next()
-				if !ok {
-					break
-				}
-				if !isHexDigit(c) {
-					s.prev()
-					break
-				}
-			}
-			span := newSpan(start, s.pos)
-			n, err := strconv.ParseUint(s.s[hexDigitStart:s.pos], 16, 64)
-			if err != nil {
-				return errorToken(span, "parse hex literal: %v", err)
-			}
-			return Token{
-				Kind:  TokenNumber,
-				Span:  span,
-				Value: strconv.FormatUint(n, 10),
-			}
-		case !isDigit(c):
-			s.prev()
-		}
-	case c == '.':
-		// Must have at least one subsequent digit to be considered a numeric literal.
-		hasDecimalPoint = true
-		c, ok := s.next()
-		if !ok {
-			return Token{
-				Kind: TokenDot,
-				Span: newSpan(start, s.pos),
-			}
-		}
-		if !isDigit(c) {
-			s.prev()
-			return Token{
-				Kind: TokenDot,
-				Span: newSpan(start, s.pos),
-			}
-		}
-	case !isDigit(c):
-		end := s.pos
-		s.prev()
-		return errorToken(newSpan(start, end), "parse numeric literal: unexpected character %q", c)
-	}
+// Hexadecimal constant.
 
-	// Subsequent decimal digits.
-	for {
-		c, ok := s.next()
-		switch {
-		case !ok:
-			span := newSpan(start, s.pos)
-			return Token{
-				Kind:  TokenNumber,
-				Span:  span,
-				Value: normalizeNumberValue(spanString(s.s, span)),
-			}
-		case c == '.' && !hasDecimalPoint:
-			hasDecimalPoint = true
-		case !isDigit(c):
-			s.prev()
-			s.numberExponent()
-			span := newSpan(start, s.pos)
-			return Token{
-				Kind:  TokenNumber,
-				Span:  span,
-				Value: normalizeNumberValue(spanString(s.s, span)),
-			}
-		}
-	}
-}
+// Must have at least one subsequent digit to be considered a numeric literal.
 
-func (s *scanner) numberExponent() (found bool) {
-	start := s.pos
-	defer func() {
-		if !found {
-			s.setPos(start)
-		}
-	}()
+// Subsequent decimal digits.
 
-	c, ok := s.next()
-	if !ok {
-		return false
-	}
-	if c != 'e' && c != 'E' {
-		return false
-	}
+func (s *scanner) numberExponent() (found bool) { _ = "STUB: not implemented"; return false }
 
-	// Must have at least one digit.
-	c, ok = s.next()
-	if !ok {
-		return false
-	}
-	if c == '+' || c == '-' {
-		c, ok = s.next()
-		if !ok {
-			return false
-		}
-	}
-	if !isDigit(c) {
-		return false
-	}
+// Must have at least one digit.
 
-	for {
-		c, ok = s.next()
-		if !ok {
-			return true
-		}
-		if !isDigit(c) {
-			s.prev()
-			return true
-		}
-	}
-}
+func normalizeNumberValue(s string) string { _ = "STUB: not implemented"; return "" }
 
-func normalizeNumberValue(s string) string {
-	s = strings.TrimLeft(s, "0")
-	switch {
-	case s == "":
-		return "0"
-	case s[0] == '.' || s[0] == 'e' || s[0] == 'E':
-		return "0" + s
-	default:
-		return s
-	}
-}
+func (s *scanner) string() Token { _ = "STUB: not implemented"; return *new(Token) }
 
-func (s *scanner) string() Token {
-	start := s.pos
-	quoteChar, ok := s.next()
-	if !ok {
-		return errorToken(indexSpan(start), "unexpected EOF (expected string)")
-	}
-	if quoteChar != '\'' && quoteChar != '"' {
-		s.prev()
-		return errorToken(indexSpan(start), "unexpected %q (expected string)", quoteChar)
-	}
+// nil if no escapes encountered
 
-	valueStart := s.pos
-	var valueBuilder *strings.Builder // nil if no escapes encountered
-	for {
-		c, ok := s.next()
-		if !ok {
-			return errorToken(newSpan(start, s.pos), "unterminated string")
-		}
-		switch c {
-		case quoteChar:
-			var value string
-			if valueBuilder == nil {
-				value = s.s[valueStart:s.last]
-			} else {
-				value = valueBuilder.String()
-			}
-			return Token{
-				Kind:  TokenString,
-				Span:  newSpan(start, s.pos),
-				Value: value,
-			}
-		case '\n':
-			s.prev()
-			return errorToken(newSpan(start, s.pos), "unterminated string")
-		case '\\':
-			if valueBuilder == nil {
-				valueBuilder = new(strings.Builder)
-				valueBuilder.WriteString(s.s[valueStart:s.last])
-			}
-			c, ok := s.next()
-			if !ok {
-				return errorToken(newSpan(start, s.pos), "unterminated string")
-			}
-			switch c {
-			case '\n':
-				s.prev()
-				return errorToken(newSpan(start, s.pos), "unterminated string")
-			case 'n':
-				valueBuilder.WriteRune('\n')
-			case 't':
-				valueBuilder.WriteRune('\t')
-			default:
-				valueBuilder.WriteRune(c)
-			}
-		default:
-			if valueBuilder != nil {
-				valueBuilder.WriteRune(c)
-			}
-		}
-	}
-}
+func (s *scanner) next() (rune, bool) { _ = "STUB: not implemented"; return 0, false }
 
-func (s *scanner) next() (rune, bool) {
-	if s.pos >= len(s.s) {
-		return 0, false
-	}
-	c, n := utf8.DecodeRuneInString(s.s[s.pos:])
-	s.last = s.pos
-	s.pos += n
-	return c, true
-}
+func (s *scanner) prev() { _ = "STUB: not implemented"; return }
 
-func (s *scanner) prev() {
-	s.pos = s.last
-}
+func (s *scanner) setPos(pos int) { _ = "STUB: not implemented"; return }
 
-func (s *scanner) setPos(pos int) {
-	s.pos = pos
-	s.last = pos
-}
+func isAlpha(c rune) bool { _ = "STUB: not implemented"; return false }
 
-func isAlpha(c rune) bool {
-	return 'a' <= c && c <= 'z' || 'A' <= c && c <= 'Z'
-}
+func isDigit(c rune) bool { _ = "STUB: not implemented"; return false }
 
-func isDigit(c rune) bool {
-	return '0' <= c && c <= '9'
-}
-
-func isHexDigit(c rune) bool {
-	return isDigit(c) || 'a' <= c && c <= 'f' || 'A' <= c && c <= 'F'
-}
+func isHexDigit(c rune) bool { _ = "STUB: not implemented"; return false }

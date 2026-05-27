@@ -3,8 +3,6 @@
 
 package parser
 
-import "fmt"
-
 // A Span is a reference contiguous sequence of bytes in a query.
 type Span struct {
 	// Start is the index of the first byte of the span,
@@ -15,56 +13,23 @@ type Span struct {
 	End int
 }
 
-func newSpan(start, end int) Span {
-	return Span{Start: start, End: end}
-}
+func newSpan(start, end int) Span { _ = "STUB: not implemented"; return *new(Span) }
 
-func indexSpan(i int) Span {
-	return Span{Start: i, End: i}
-}
+func indexSpan(i int) Span { _ = "STUB: not implemented"; return *new(Span) }
 
-func nullSpan() Span {
-	return Span{Start: -1, End: -1}
-}
+func nullSpan() Span { _ = "STUB: not implemented"; return *new(Span) }
 
 // IsValid reports whether the span has a non-negative length
 // and non-negative indices.
-func (span Span) IsValid() bool {
-	return span.Start >= 0 && span.End >= 0 && span.Start <= span.End
-}
+func (span Span) IsValid() bool { _ = "STUB: not implemented"; return false }
 
 // Len returns the length of the span
 // or zero if the span is invalid.
-func (span Span) Len() int {
-	if !span.IsValid() {
-		return 0
-	}
-	return span.End - span.Start
-}
+func (span Span) Len() int { _ = "STUB: not implemented"; return 0 }
 
 // String formats the span indices as a mathematical range like "[12,34)".
-func (span Span) String() string {
-	return fmt.Sprintf("[%d,%d)", span.Start, span.End)
-}
+func (span Span) String() string { _ = "STUB: not implemented"; return "" }
 
-func unionSpans(spans ...Span) Span {
-	u := nullSpan()
-	for _, span := range spans {
-		if !span.IsValid() {
-			continue
-		}
-		if u.IsValid() {
-			u = newSpan(min(u.Start, span.Start), max(u.End, span.End))
-		} else {
-			u = span
-		}
-	}
-	return u
-}
+func unionSpans(spans ...Span) Span { _ = "STUB: not implemented"; return *new(Span) }
 
-func spanString(s string, span Span) string {
-	if !span.IsValid() {
-		return ""
-	}
-	return s[span.Start:span.End]
-}
+func spanString(s string, span Span) string { _ = "STUB: not implemented"; return "" }
